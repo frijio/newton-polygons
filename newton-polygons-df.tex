@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{pcr}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{authblk}
+\usepackage{orcidlink}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\geometry{margin=1.05in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={A counterexample to the tau-conjecture for Newton polygons},
+  pdfauthor={Domenico Frijio},
+  pdfsubject={Newton polygons and sums of products of sparse polynomials},
+  pdfkeywords={Newton polygons, sparse polynomials, arithmetic complexity, tensor contractions}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\DeclareMathOperator{\Newt}{Newt}
+\DeclareMathOperator{\val}{val}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\renewcommand\Authfont{\normalfont\fontsize{11}{13}\selectfont\mdseries}
+\renewcommand\Affilfont{\normalfont\fontsize{9.5}{11}\selectfont}
+
+
+
+\begin{document}
+
+\title{\fontsize{16}{18}\selectfont\textbf{A counterexample to the $\tau$-conjecture for Newton polygons}}
+
+\author{Domenico Frijio\orcidlink{0009-0005-2747-3961}}
+
+\affil{Horizon Research, Munich, Germany\\
+{\fontsize{9}{10}\selectfont\texttt{\href{mailto:dfrijio@horizonrsc.com}{dfrijio@horizonrsc.com}}}}
+
+\date{\normalfont\fontsize{10}{12}\selectfont 23 December 2026}
+
+\maketitle
+
+\begin{abstract}
+We construct bivariate polynomials whose Newton polygons have $2^n$ vertices and which are sums of $k$ products of $r$ polynomials with at most $t$ monomials each, where $krt=2^{o(n)}$. This disproves the polynomial bound proposed by Koiran, Portier, Tavenas and Thomass\'e in their $\tau$-conjecture for Newton polygons. The construction works over the rationals and, after clearing denominators, with integer factors. It uses a symbolic interpolation of the square of a binary integer and a reduction of the resulting partition-labelled contraction. The proof counts the monomials before collecting equal exponents, so that the interpolation variable can be retained throughout the reduction.
+\end{abstract}
+
+\noindent\textit{Keywords.} Newton polygons; sparse polynomials; arithmetic complexity; tensor contractions; integer partitions.
+
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 68Q17; Secondary 52B20, 05A17, 13P25.
+
+\section{Introduction}
+For a nonzero polynomial $f\in\Q[X,Y]$, its Newton polygon $\Newt(f)$ is the convex hull of the exponent pairs of its nonzero monomials. Koiran, Portier, Tavenas and Thomass\'e \cite[Conjecture~1]{kptt} asked whether there is a polynomial bound, in $k,r,t$, on the number of edges of $\Newt(f)$ whenever
+\begin{equation}\label{eq:sps}
+ f(X,Y)=\sum_{i=1}^{k}\prod_{j=1}^{r} Q_{ij}(X,Y),
+ \qquad |\operatorname{supp}Q_{ij}|\le t.
+\end{equation}
+The conjecture is stated over a field, without bounds on the degrees of the factors or the heights of their coefficients. We show that it fails already over $\Q$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large integer $n$ there are a nonnegative integer $H=H_n$ and positive integers $k,r,t$ such that
+\begin{equation}\label{eq:family}
+ Y^H\sum_{a=0}^{2^n-1}(-1)^a X^aY^{a^2}
+ =\sum_{i=1}^{k}\prod_{j=1}^{r} Q_{ij}(X,Y),
+ \qquad Q_{ij}\in\Q[X,Y],
+\end{equation}
+with at most $t$ monomials in each factor and $\log(krt)=o(n)$. More precisely, $\log(krt)=O(n/(\log n)^{1/4})$. The Newton polygon of the polynomial on the left has $2^n$ edges and $2^n$ vertices. A nonzero integer multiple of the same polynomial has a representation with the same parameters and with all factors in $\Z[X,Y]$.
+\end{theorem}
+
+The geometric part of the proof is immediate once \eqref{eq:family} is established. For each integer $a$ in the indicated range, the linear functional $(x,y)\mapsto y-2ax$ takes its unique minimum on the support at $(a,H+a^2)$, because
+\[
+ H+u^2-2au=H-a^2+(u-a)^2.
+\]
+All $2^n$ points are therefore exposed vertices. For $n\ge2$ they are not collinear, and the number of edges equals the number of vertices. Any fixed polynomial in $k,r,t$ is bounded in absolute value by $C(krt)^c$ for suitable constants $C,c$, which is $2^{o(n)}$ along this family. This contradicts the conjectured bound.
+
+The conjecture connects the geometry of monomial supports with the complexity of arithmetic computation. Depth-four reductions for arithmetic circuits \cite{agrawal,tavenas} provide part of the complexity-theoretic background, while the related real $\tau$-conjecture concerns zeros of univariate sparse-product expressions \cite{shallow,wronskian}. On the geometric side, bounds on convexly independent subsets of planar Minkowski sums \cite{eisenbrand} are among the tools used in the original Newton-polygon paper. The construction below instead retains the quadratic exponent symbolically throughout a contraction reduction.
+
+The substance of the proof is the sparse-product representation. Related scalar constructions are described in \cite[Sections~2--4]{gerko}; a related two-direction partition decomposition appears in \cite[Appendix~B]{partition}. The proof below is self-contained. We work over the Laurent polynomial algebra $\Q[X,Y,Y^{-1}]$, rather than specializing $Y$ to a scalar. The essential additional point is to bound the number of terms in a full expansion of each surviving table entry, not merely the number of possible powers of $X$. Section~\ref{sec:encoding} constructs the contraction. Section~\ref{sec:separation} proves the separation identity, Section~\ref{sec:reduction} establishes the graph reduction, and Section~\ref{sec:mainproof} completes the proof.
+
+\section{A symbolic interpolation of the square}\label{sec:encoding}
+Write
+\[
+ G_n(X,Y)=\sum_{a=0}^{2^n-1}(-1)^aX^aY^{a^2}.
+\]
+All logarithms in asymptotic estimates are natural unless a base is specified. Take $g=2^{2^\ell}$ maximal subject to $g^4\le n$, with $\ell$ a nonnegative integer. For large $n$ we have $g^4\le n<g^8$. Put $w=\lceil n/g^2\rceil$, $b=2^w$, and $T=b^g$. Pad the binary expansion of $a$ with zero bits to length $wg^2$. If $d_{pq}$ is digit $p+gq$ of its expansion in base $b$, put
+\[
+ h_p(Z)=\sum_{q=0}^{g-1}d_{pq}Z^q,\qquad
+ h_*(Z)=\sum_{p=0}^{g-1}b^ph_p(Z).
+\]
+Then $a=h_*(T)$. Since $h_*^2$ has degree at most $2g-2$, interpolation at $0,1,\ldots,2g-1$ gives
+\begin{equation}\label{eq:interpolation}
+ a^2=\sum_{u=0}^{2g-1} \lambda_u h_*(u)^2,\qquad
+ \lambda_u=(-1)^{2g-1-u}\binom{T}{u}\binom{T-u-1}{2g-1-u}.
+\end{equation}
+The formula for $\lambda_u$ follows by evaluating the Lagrange basis at $T$; in particular these numbers are integers. The values $h_p(u)$ lie in $[0,b(2g)^g)$, so they can be encoded in
+\begin{equation}\label{eq:width}
+ \lambda=w+(g+1)\log_2(2g)=O(n/g^2)
+\end{equation}
+bits. Here $g^3\log g=o(n)$, by the choice of $g$.
+
+We use a directed multigraph with one table at each vertex. To each edge $e$ associate a finite label set $\Lambda_e$. Its two end labels $s_e,t_e$ are initially independent, even when the edge is a loop. The entry $A_v$ at vertex $v$ depends on all labels at ends incident to $v$ and belongs to a commutative $\Q$-algebra. Define the value of the graph by
+\begin{equation}\label{eq:graphvalue}
+ \val(\Gamma)=\sum_{s,t}\prod_e\ind{s_e=t_e}\prod_v A_v.
+\end{equation}
+In our application the algebra is $\Q[X,Y,Y^{-1}]$.
+
+Construct a graph with $g$ vertices, indexed by $0,\ldots,g-1$, and two edges for each ordered pair $(p,i)$, including loops. The edges from $p$ to $i$ carry the values $h_p(i)$ and $h_p(i+g)$, respectively, and their label sets are $\{0,\ldots,2^\lambda-1\}$. A table at vertex $i$ is defined as follows. Its outgoing labels must be evaluations of one degree-$<g$ polynomial $h_i$ with digits in $[0,b)$ and with the prescribed zero padding. Explicitly, bit $v$ of digit $d_{iq}$ must vanish if $w(i+gq)+v\ge n$. If the test fails the entry is zero; otherwise $h_i$ is uniquely determined. Put $a_i=b^ih_i(T)$. For $u=i,i+g$, let $z_u=\sum_p b^pv_{p,u}$, where $v_{p,u}$ is the incoming label for node $u$ from vertex $p$. Set
+\begin{equation}\label{eq:entry}
+ A_i=(-X)^{a_i}Y^{\lambda_i z_i^2+\lambda_{i+g}z_{i+g}^2}.
+\end{equation}
+Each entry is zero or a signed Laurent monomial, with a nonnegative $X$-exponent. After imposing all edge equalities, every nonzero assignment corresponds to exactly one $n$-bit integer $a$; conversely, every such $a$ gives exactly one assignment. Then $z_u=h_*(u)$ and $\sum_i a_i=a$. Equation \eqref{eq:interpolation} proves
+\begin{equation}\label{eq:graphG}
+ \val(\Gamma)=G_n(X,Y).
+\end{equation}
+
+To prepare for the reduction, let $\Pset(e)$ be the set of integer partitions of $e\ge0$, with $\Pset(0)$ containing only the empty partition. A label set $\Pset(e)$ has weight $e$. Encode a $\lambda$-bit string by the subset of $2,\ldots,\lambda+1$ corresponding to its nonzero bits, and pad with ones to total weight $(\lambda+1)^2$. This is an injection, since removing the ones recovers the subset. Replace all edge label sets by these partition sets, extending tables by zero off the image. The value \eqref{eq:graphG} is unchanged. The initial graph has $K_0=g$ vertices, $M_0=2g^2$ edges and total edge weight
+\begin{equation}\label{eq:initial}
+ E_0=M_0(\lambda+1)^2=O(n^2/g^2),\qquad M_0E_0=O(n^2).
+\end{equation}
+
+\section{The two-direction separation identity}\label{sec:separation}
+The following identity is the only algebraic input to the reduction. For labels arranged as $\left(\begin{smallmatrix}a&b\\d&c\end{smallmatrix}\right)$, it separates the two diagonal equalities either by rows or by columns, with complementary partition weights.
+
+\begin{lemma}[Two-direction separation]\label{lem:rectangle}
+Let $a,c\in\Pset(e_0)$ and $b,d\in\Pset(e_1)$, where $e_0,e_1\ge0$ and $L=e_0+e_1$. There are rational-valued functions of these finite labels $F_s$, $0\le s\le2L$, such that
+\begin{equation}\label{eq:sep}
+ \ind{a=c}\ind{b=d}=\sum_{s=0}^{2L}F_s(a,b,c,d).
+\end{equation}
+Put $I_v=\{(e,i)\in\Z_{\ge0}^2:e+i\le v\}$ and $s'=2L-s$. The same $F_s$ has both decompositions
+\begin{align}
+ F_s(a,b,c,d)&=\sum_{j\in I_s}\sum_{\pi\in\Pset(s)} U_j^s(\pi,a,b)V_j^s(\pi,c,d),\label{eq:row}\\
+ F_s(a,b,c,d)&=\sum_{j\in I_{s'}}\sum_{\pi\in\Pset(s')} \widetilde U_j^s(\pi,a,d)\widetilde V_j^s(\pi,c,b),\label{eq:col}
+\end{align}
+where all four families of factors are rational-valued. In particular $|I_v|\le(v+1)^2$.
+\end{lemma}
+\begin{proof}
+For positive integers $k,q$ set
+\[
+ B_{kq}(z)=k(1-z)[x^{q-1}](1-x)^{k-1}(1-zx)^{-k-1}.
+\]
+This is a polynomial of degree at most $q$, vanishing at $z=1$. The formal identity
+\begin{equation}\label{eq:ortho}
+ \sum_{k\ge1}\frac{z^k}{k}B_{kq}(z)B_{kp}(z)=qz^q\ind{q=p}
+\end{equation}
+follows by extracting $[x^{q-1}y^{p-1}]$ from
+\[
+ (1-z)^2\sum_{k\ge1}\frac{kz^k((1-x)(1-y))^{k-1}}{((1-zx)(1-zy))^{k+1}}
+ =\frac{z}{(1-zxy)^2}.
+\]
+The equality is obtained from $\sum_{k\ge1}k u^{k-1}=(1-u)^{-2}$ and $(1-zx)(1-zy)-z(1-x)(1-y)=(1-z)(1-zxy)$. The factor $z^k$ makes coefficient extraction well-defined as a formal series.
+
+Distinguish the individual part occurrences at the four corners $a,b,c,d$ of the rectangle. Consider all perfect matchings of these occurrences. Give a pair of parts of sizes $p,q$ the following polynomial weight:
+\[
+\begin{array}{ll}
+\text{same corner}&0,\\
+\text{opposite corners}&p z^p\ind{p=q},\\
+\text{same column, different corners}&z^p B_{pq}(z),\\
+\text{same row, different corners}&z^q B_{pq}(1/z).
+\end{array}
+\]
+In the last two cases $p$ is from $a$ or $c$, and $q$ from $b$ or $d$. Let $H_{abcd}(z)$ be the sum over matchings of the products of pair weights. The empty matching has weight one; an odd number of parts gives zero. Each pair weight is a polynomial of degree at most $p+q$. Interchanging $b,d$ changes every weight $W(z)$ to $z^{p+q}W(1/z)$. The total of the part sizes is $2L$, hence
+\begin{equation}\label{eq:reverse}
+ \deg H_{abcd}\le2L,\qquad H_{adcb}(z)=z^{2L}H_{abcd}(1/z).
+\end{equation}
+
+For a partition $\pi$ let $m_k(\pi)$ denote the number of its parts of size $k$, and put $u(\pi)=\prod_{k\ge1}k^{m_k(\pi)}m_k(\pi)!$. This is the usual power-sum normalization for partitions \cite[Chapter~I, Section~4]{macdonald}. At $z=1$ all adjacent pair weights vanish. The diagonal pair weights count bijections of equal-size parts, with each pair contributing its size. Therefore
+\[
+ H_{abcd}(1)=u(a)u(b)\ind{a=c}\ind{b=d}.
+\]
+Define $F_s(a,b,c,d)=[z^s]H_{abcd}(z)/(u(a)u(b))$; this proves \eqref{eq:sep}.
+
+For the row decomposition, define $f_k(x)=k\ind{p=k}$ for an occurrence $x$ of size $p$ in $a,c$, and $f_k(x)=B_{kq}(z)$ for an occurrence of size $q$ in $b,d$. Every pair crossing between the two rows has weight $\sum_{k\ge1}(z^k/k) f_k(x)f_k(y)$, by \eqref{eq:ortho} for the diagonal $b,d$ and by direct evaluation for the other pairs.
+
+Fix the multiset $\sigma$ of crossing indices $k$. For the top row define $C_\sigma(a,b;z)$ by summing over partial matchings within the row and assignments of indices to unmatched occurrences with multiset $\sigma$, multiplying the internal pair weights and the $f_k$ of all assigned occurrences. Define $C_\sigma(c,d;z)$ in the same way for the bottom row. Joining the two partial matchings gives $m_k(\sigma)!$ possible bijections of occurrences for each $k$ and a factor $(z^k/k)^{m_k(\sigma)}$. Cutting the cross-row pairs recovers these data uniquely. Consequently, in $\Q[[z]]$,
+\begin{equation}\label{eq:split}
+ H_{abcd}(z)=\sum_{e\ge0}z^e\sum_{\sigma\in\Pset(e)}v(\sigma) C_\sigma(a,b;z) C_\sigma(c,d;z),
+ \qquad v(\sigma)=\prod_{k\ge1}\frac{m_k(\sigma)!}{k^{m_k(\sigma)}}.
+\end{equation}
+At order $s$, take $j=(e,i)\in I_s$. Encode $\sigma\in\Pset(e)$ by adding $s-e$ ones to obtain $\pi\in\Pset(s)$. For fixed $e$ this is injective. For a $\pi$ with too few ones set both factors to zero; otherwise remove the added ones and define
+\begin{align*}
+ U_j^s(\pi,a,b)&=\frac{v(\sigma)}{u(a)u(b)}[z^i]C_\sigma(a,b;z),\\
+ V_j^s(\pi,c,d)&=[z^{s-e-i}]C_\sigma(c,d;z).
+\end{align*}
+Summing over $j,\pi$ extracts exactly the coefficient of \eqref{eq:split} divided by $u(a)u(b)$, giving \eqref{eq:row}. Finally, by \eqref{eq:reverse} with $s'=2L-s$,
+\[
+ F_s(a,b,c,d)=\frac{u(d)}{u(b)}F_{s'}(a,d,c,b).
+\]
+Set $\widetilde U_j^s(\pi,a,d)=u(d)U_j^{s'}(\pi,a,d)$ and $\widetilde V_j^s(\pi,c,b)=V_j^{s'}(\pi,c,b)/u(b)$. This proves \eqref{eq:col}.
+\end{proof}
+
+The factors in the lemma are rational, so it applies to tables in any commutative $\Q$-algebra.
+
+\section{Graph reduction}\label{sec:reduction}
+The classical partition asymptotic is due to Hardy and Ramanujan \cite{hardy}. We will use the elementary partition bound $\log|\Pset(e)|\le3\sqrt e$. Indeed, for $e>0$ the Euler product evaluated at $\exp(-1/\sqrt e)$ gives
+\[
+ \log|\Pset(e)|\le\sqrt e+\sum_{k\ge1}\frac{1}{k(\exp(k/\sqrt e)-1)}\le3\sqrt e.
+\]
+The bound holds also for $e=0$. Consequently the number of assignments to $m$ independent partition labels of total weight $W$ is at most $\exp(3\sqrt{mW})$, by Cauchy--Schwarz.
+
+\begin{lemma}[One reduction]\label{lem:merge}
+Suppose a graph as in \eqref{eq:graphvalue} has $K=q^2$ vertices, with $q$ even, and $\nu$ edges for every ordered pair of vertices, with $\nu$ even. Its edges carry partition labels of total weight $E$, and $M=\nu K^2$. Its value is a sum of at most $(2E+2)^{3M/2}$ graph values, each on $q$ vertices with $\nu q^2/2$ edges per ordered pair, $M/2$ edges altogether and total weight at most $E$. Each new vertex represents a disjoint block of $q$ old vertices. A new table entry is a sum over assignments of the old edge-end labels of its block, each summand being a rational multiple of a product of one table entry from each old vertex of the block.
+\end{lemma}
+
+\begin{proof}
+Arrange the vertices as a $q\times q$ grid and pair the $\nu$ parallel channels, giving tags 0 and 1 to the two channels of each pair. For every choice of grid indices $i,j,k,l$ pair the tag-0 edge $(i,j)\to(k,l)$ with the tag-1 edge $(i,l)\to(k,j)$. Each edge appears exactly once. The two source labels are $a,b$ and the two targets are $c,d$, in the order
+\[
+ \begin{array}{c|cc}
+ &\text{column }j&\text{column }l\\ \hline
+ \text{row }i&a&b\\
+ \text{row }k&d&c
+ \end{array}
+\]
+This remains valid for coincident corners, since edge ends have independent labels.
+
+Apply \eqref{eq:sep} to every pair and fix a tuple of choices $s_\rho$, one per pair $\rho$. If $L_\rho$ is the sum of its two edge weights, the two candidate total weights are $\sum_\rho s_\rho$ and $\sum_\rho(2L_\rho-s_\rho)$. Their sum is $2E$. Choose the direction of smaller total weight, using the same direction for every pair. In the row direction use \eqref{eq:row}, merge all vertices in a row, and attach its two local factors to rows $i,k$. In the column direction use \eqref{eq:col} and attach the factors to columns $j,l$. Each pair yields one new edge whose shared label is $\pi$. Expand the auxiliary index $\alpha\in I_v$ into the outer sum (here $v$ is the chosen weight). Per edge pair there are at most $2E+1$ coefficient choices and at most $(2E+1)^2$ auxiliary choices. This proves the claimed bound on the number of graphs.
+
+For fixed ordered rows, the two column indices range over $q^2$ possibilities in each channel pair; the same count applies in the other direction. Thus the new edge multiplicity is $\nu q^2/2$, still even. There are $M/2$ edges and their total weight is at most $E$. For each new vertex, fix the new end labels and sum over all old end labels in its block, multiplying the old table entries and the attached rational factors. Every old end appears only inside one block after separation, so distributivity gives exactly \eqref{eq:graphvalue}. This proves the stated description of the entries.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:mainproof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:merge} repeatedly to the graph in Section~\ref{sec:encoding}, stopping at the first number $r$ of surviving vertices with $r\le\log n$. The choice of $g$ permits these successive square roots with even grid sides. For large $n$, $g>\log n$, and the stopping rule gives $\sqrt{\log n}<r\le\log n$. If there are $m$ reductions, then at stage $j$,
+\[
+ K_j=g^{1/2^j},\qquad M_j=2^{-j}M_0,\qquad E_j\le E_0,
+ \qquad 2^m=\frac{\log g}{\log r}.
+\]
+These statements hold for every branch of the outer sum, though the edge weights and directions can differ between branches.
+
+In each final graph, impose the edge equalities and sum over one partition label per edge. There are at most $\exp(3\sqrt{M_m E_0})$ such assignments, each giving a product of $r$ table entries. Consequently the number $k$ of products, including repetitions, satisfies
+\begin{align}
+ \log k &\le \tfrac32\log(2E_0+2)\sum_{j<m}M_j+3\sqrt{M_m E_0}\notag\\
+ &=O\left(g^2\log n+n\sqrt{\frac{\log r}{\log g}}\right)=o(n).
+ \label{eq:k}
+\end{align}
+Here $g^2\le\sqrt n$, $\log g\asymp\log n$ and $\log r=O(\log\log n)$.
+
+It remains to bound the sparsity of each table entry without specializing $Y$. Fix a final graph, a final vertex and its labels. Its block contains exactly $K_j/r$ vertices of stage $j$ for every $j<m$. Expanding its entry all the way back to stage zero amounts to summing over the old end labels at each such stage, by Lemma~\ref{lem:merge}. The total number of ends in these $K_j/r$ vertices is $2M_j/r$, since the graph is regular with loops counted at both ends. Their combined weight is at most $2E_0$. Thus the number of assignments at stage $j$ is at most $\exp(6\sqrt{M_j E_0/r})$, uniformly in the labels at the later stages.
+
+Every complete assignment contributes a rational scalar times a product of stage-zero entries, hence at most one Laurent monomial. The total number of monomials in the uncollected expansion of any final entry is at most
+\begin{equation}\label{eq:t}
+ \exp\left(6\sum_{j<m}\sqrt{M_j E_0/r}\right)
+ =\exp(O(n/\sqrt r))=2^{o(n)},
+\end{equation}
+using \eqref{eq:initial} and summing a geometric series. This estimate counts all terms, even when distinct assignments give the same $X$-exponent. Collection of terms in two variables can only decrease the number of monomials.
+
+Write the resulting identity as $G_n=\sum_{i=1}^k\prod_{j=1}^r A_{ij}$ with $A_{ij}\in\Q[X,Y,Y^{-1}]$. Choose $t\ge1$ to be an integer upper bound in \eqref{eq:t}. Since there are finitely many entries, one common $h\ge0$ clears every negative $Y$-exponent in them. Taking $Q_{ij}=Y^h A_{ij}$ and $H=rh$ gives \eqref{eq:family}. Multiplication by a monomial preserves sparsity. Equations \eqref{eq:k} and \eqref{eq:t} and the bound on $r$ yield $\log(krt)=O(n/(\log n)^{1/4})=o(n)$, since $r>\sqrt{\log n}$. Finally, choose a positive integer $C$ clearing the denominators of all $Q_{ij}$. Replacing every factor by $CQ_{ij}$ multiplies the left-hand side by $C^r$ and preserves the support and all sparsity parameters. The Newton-polygon argument in Section~1 completes the proof.
+\end{proof}
+
+\begin{remark}
+The construction uses cancellation and makes no collinearity assumption on the individual factors. The conclusion concerns the unrestricted polynomial bound of \cite[Conjecture~1]{kptt}; it does not assert the failure of every weaker bound in that paper.
+\end{remark}
+
+\begin{thebibliography}{10}
+\bibitem{agrawal} M. Agrawal and V. Vinay, \emph{Arithmetic circuits: A chasm at depth four}, Proceedings of the 49th IEEE Symposium on Foundations of Computer Science (FOCS), 2008, 67--75. \href{https://doi.org/10.1109/FOCS.2008.32}{doi:10.1109/FOCS.2008.32}.
+
+\bibitem{partition} Claude (Anthropic), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, preprint, deposited 27 October 2026, \href{https://hexagonmath.org/2610.00577v1}{Hexagon 2610.00577v1}, Appendix B.
+
+\bibitem{eisenbrand} F. Eisenbrand, J. Pach, T. Rothvo\ss{} and N. B. Sopher, \emph{Convexly independent subsets of the Minkowski sum of planar point sets}, Electron. J. Combin. \textbf{15} (2008), no.~1, Note N8. \href{https://doi.org/10.37236/883}{doi:10.37236/883}.
+
+\bibitem{gerko} A. Gerko (contributor), \emph{Superpolynomially many limit cycles in planar polynomial systems}, preprint, 22 December 2026, \href{https://hexagonmath.org/2612.06171v1}{Hexagon 2612.06171v1}. Original repository: \href{https://github.com/agerko1729/smale13}{github.com/agerko1729/smale13}.
+
+\bibitem{hardy} G. H. Hardy and S. Ramanujan, \emph{Asymptotic formul\ae{} in combinatory analysis}, Proc. London Math. Soc. (2) \textbf{17} (1918), 75--115. \href{https://doi.org/10.1112/plms/s2-17.1.75}{doi:10.1112/plms/s2-17.1.75}.
+
+\bibitem{shallow} P. Koiran, \emph{Shallow circuits with high-powered inputs}, Proceedings of Innovations in Computer Science (ICS), Tsinghua University Press, 2011, 309--320. \href{https://arxiv.org/abs/1004.4960}{arXiv:1004.4960}.
+
+\bibitem{wronskian} P. Koiran, N. Portier and S. Tavenas, \emph{A Wronskian approach to the real $\tau$-conjecture}, J. Symbolic Comput. \textbf{68} (2015), 195--214. \href{https://doi.org/10.1016/j.jsc.2014.09.036}{doi:10.1016/j.jsc.2014.09.036}.
+
+\bibitem{kptt} P. Koiran, N. Portier, S. Tavenas and S. Thomass\'e, \emph{A $\tau$-conjecture for Newton polygons}, Found. Comput. Math. \textbf{15} (2015), 185--197. \href{https://doi.org/10.1007/s10208-014-9216-x}{doi:10.1007/s10208-014-9216-x}.
+
+\bibitem{macdonald} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, Oxford, 1995. \href{https://doi.org/10.1093/oso/9780198534891.001.0001}{doi:10.1093/oso/9780198534891.001.0001}.
+
+\bibitem{tavenas} S. Tavenas, \emph{Improved bounds for reduction to depth 4 and depth 3}, Inform. Comput. \textbf{240} (2015), 2--11. \href{https://arxiv.org/abs/1304.5777}{arXiv:1304.5777}. \href{https://doi.org/10.1016/j.ic.2014.09.004}{doi:10.1016/j.ic.2014.09.004}.
+\end{thebibliography}
+\end{document}
