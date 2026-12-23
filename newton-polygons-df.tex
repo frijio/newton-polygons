@@ -1,9 +1,6 @@
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathptmx}
-\renewcommand{\ttdefault}{pcr}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -101,7 +98,7 @@ All $2^n$ points are therefore exposed vertices. For $n\ge2$ they are not collin
 
 The conjecture connects the geometry of monomial supports with the complexity of arithmetic computation. Depth-four reductions for arithmetic circuits \cite{agrawal,tavenas} provide part of the complexity-theoretic background, while the related real $\tau$-conjecture concerns zeros of univariate sparse-product expressions \cite{shallow,wronskian}. On the geometric side, bounds on convexly independent subsets of planar Minkowski sums \cite{eisenbrand} are among the tools used in the original Newton-polygon paper. The construction below instead retains the quadratic exponent symbolically throughout a contraction reduction.
 
-The substance of the proof is the sparse-product representation. Related scalar constructions are described in \cite[Sections~2--4]{gerko}; a related two-direction partition decomposition appears in \cite[Appendix~B]{partition}. The proof below is self-contained. We work over the Laurent polynomial algebra $\Q[X,Y,Y^{-1}]$, rather than specializing $Y$ to a scalar. The essential additional point is to bound the number of terms in a full expansion of each surviving table entry, not merely the number of possible powers of $X$. Section~\ref{sec:encoding} constructs the contraction. Section~\ref{sec:separation} proves the separation identity, Section~\ref{sec:reduction} establishes the graph reduction, and Section~\ref{sec:mainproof} completes the proof.
+The substance of the proof is the sparse-product representation. Related scalar constructions are described in \cite[Sections~2--4]{gerko}; a related two-direction partition decomposition appears in \cite[Appendix~B]{partition}. All results in this work were obtained independently. The proof below is self-contained. We work over the Laurent polynomial algebra $\Q[X,Y,Y^{-1}]$, rather than specializing $Y$ to a scalar. The essential additional point is to bound the number of terms in a full expansion of each surviving table entry, not merely the number of possible powers of $X$. Section~\ref{sec:encoding} constructs the contraction. Section~\ref{sec:separation} proves the separation identity, Section~\ref{sec:reduction} establishes the graph reduction, and Section~\ref{sec:mainproof} completes the proof.
 
 \section{A symbolic interpolation of the square}\label{sec:encoding}
 Write
@@ -276,7 +273,30 @@ Write the resulting identity as $G_n=\sum_{i=1}^k\prod_{j=1}^r A_{ij}$ with $A_{
 The construction uses cancellation and makes no collinearity assumption on the individual factors. The conclusion concerns the unrestricted polynomial bound of \cite[Conjecture~1]{kptt}; it does not assert the failure of every weaker bound in that paper.
 \end{remark}
 
-\begin{thebibliography}{10}
+\subsection{Consequences for the real $\tau$-conjecture}
+The real $\tau$-conjecture of Koiran \cite{shallow} asserts a polynomial bound in $krt$ on the number of distinct real roots of a nonzero univariate polynomial expressed as a sum of $k$ products of $r$ real polynomials with at most $t$ monomials each. Hrube\v{s} \cite[Proposition~4]{hrubes} proved that the real $\tau$-conjecture implies the $\tau$-conjecture for Newton polygons. By contraposition, Theorem~\ref{thm:main} also disproves the real $\tau$-conjecture. The distinctive contribution of the present work is the bivariate representation and the resulting counterexample to the Newton-polygon conjecture. A counterexample to the real $\tau$-conjecture reported elsewhere therefore does not by itself subsume the Newton-polygon result.
+
+\begin{corollary}
+For every sufficiently large $n$ there is a univariate polynomial of degree $2^n-1$ with $2^n-1$ distinct positive real roots which admits a sparse-product representation over $\Q$ with $\log(krt)=O(n/(\log n)^{1/4})$. The factors may also be taken over $\Z$ after multiplying the polynomial by a nonzero integer.
+\end{corollary}
+\begin{proof}
+For this family the conclusion also follows directly by specialization (cf. the quadratic-exponent example in \cite[Section~2]{hrubes}). Set $q=1/4$ and $D=2^n-1$. Substituting $Y=q$ in \eqref{eq:family} and absorbing the nonzero rational factor $q^{-H}$ into one factor of each product gives a representation of
+\[
+ P_n(X)=\sum_{a=0}^{D}(-1)^a q^{a^2}X^a
+\]
+with the same upper bounds on $k,r,t$. For $0\le j\le D$ we have
+\[
+ (-1)^j q^{j^2}P_n(q^{-2j})
+ =1+\sum_{\substack{-j\le d\le D-j\\d\ne0}}(-1)^d q^{d^2}.
+\]
+The absolute value of the sum on the right is at most
+$2\sum_{d\ge1}q^{d^2}\le 2q/(1-q)=2/3<1$.
+Thus the signs of $P_n(q^{-2j})$ alternate. The intermediate value theorem gives one root in each of the $D$ disjoint intervals $(q^{-2j},q^{-2(j+1)})$ for $0\le j<D$. These exhaust the degree. Clearing the denominators of the factors as in Theorem~\ref{thm:main} preserves the roots and sparsity. Since $D=2^n-1$ while $krt=2^{o(n)}$, no polynomial bound of the conjectured form can hold.
+\end{proof}
+
+This conclusion concerns real roots and does not settle the Shub--Smale $\tau$-conjecture for integer roots.
+
+\begin{thebibliography}{11}
 \bibitem{agrawal} M. Agrawal and V. Vinay, \emph{Arithmetic circuits: A chasm at depth four}, Proceedings of the 49th IEEE Symposium on Foundations of Computer Science (FOCS), 2008, 67--75. \href{https://doi.org/10.1109/FOCS.2008.32}{doi:10.1109/FOCS.2008.32}.
 
 \bibitem{partition} Claude (Anthropic), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, preprint, deposited 27 October 2026, \href{https://hexagonmath.org/2610.00577v1}{Hexagon 2610.00577v1}, Appendix B.
@@ -286,6 +306,8 @@ The construction uses cancellation and makes no collinearity assumption on the i
 \bibitem{gerko} A. Gerko (contributor), \emph{Superpolynomially many limit cycles in planar polynomial systems}, preprint, 22 December 2026, \href{https://hexagonmath.org/2612.06171v1}{Hexagon 2612.06171v1}. Original repository: \href{https://github.com/agerko1729/smale13}{github.com/agerko1729/smale13}.
 
 \bibitem{hardy} G. H. Hardy and S. Ramanujan, \emph{Asymptotic formul\ae{} in combinatory analysis}, Proc. London Math. Soc. (2) \textbf{17} (1918), 75--115. \href{https://doi.org/10.1112/plms/s2-17.1.75}{doi:10.1112/plms/s2-17.1.75}.
+
+\bibitem{hrubes} P. Hrube\v{s}, \emph{On the distribution of runners on a circle}, European J. Combin. \textbf{89} (2020), 103137. \href{https://doi.org/10.1016/j.ejc.2020.103137}{doi:10.1016/j.ejc.2020.103137}. \href{https://arxiv.org/abs/1906.02511}{arXiv:1906.02511}.
 
 \bibitem{shallow} P. Koiran, \emph{Shallow circuits with high-powered inputs}, Proceedings of Innovations in Computer Science (ICS), Tsinghua University Press, 2011, 309--320. \href{https://arxiv.org/abs/1004.4960}{arXiv:1004.4960}.
 
